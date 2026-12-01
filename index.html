@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>PF Egypt Commercial Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: a report column with a sticky contents rail on wide screens; findings are severity-striped entries, numbers sit in compact tables. */
+  :root {
+    --bg: #f5f7f7;
+    --paper: #ffffff;
+    --ink: #13221f;
+    --muted: #55645f;
+    --line: #d9e0de;
+    --accent: #0d6b62;
+    --accent-soft: #e2f0ed;
+    --crit: #b3261e;
+    --high: #b45309;
+    --med: #2a5db0;
+    --low: #6b7773;
+    --good: #2e7d4f;
+    --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+    --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --font-ar: "IBM Plex Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1615; --paper: #151f1d; --ink: #e5ecea; --muted: #9aaba6; --line: #2a3835;
+      --accent: #5cc4b5; --accent-soft: #17302c; --crit: #ef7a72; --high: #e8a456; --med: #82a8ec; --low: #95a39f; --good: #6fc794;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1615; --paper: #151f1d; --ink: #e5ecea; --muted: #9aaba6; --line: #2a3835;
+    --accent: #5cc4b5; --accent-soft: #17302c; --crit: #ef7a72; --high: #e8a456; --med: #82a8ec; --low: #95a39f; --good: #6fc794;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+  [lang="ar"] { font-family: var(--font-ar); }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  code, .url { font-family: var(--font-mono); font-size: 0.86em; overflow-wrap: anywhere; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .layout { display: grid; grid-template-columns: 1fr; gap: 40px; }
+  @media (min-width: 960px) { .layout { grid-template-columns: 220px minmax(0, 1fr); } }
+  .toc { display: none; }
+  @media (min-width: 960px) {
+    .toc { display: block; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-size: 14px; }
+  }
+  .toc p { margin: 0 0 8px; font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .toc a { color: var(--muted); text-decoration: none; }
+  .toc a:hover, .toc a:focus-visible { color: var(--ink); }
+  main { min-width: 0; display: flex; flex-direction: column; gap: 56px; }
+
+  header.top { display: flex; flex-direction: column; gap: 14px; padding-bottom: 28px; border-bottom: 2px solid var(--ink); }
+  .eyebrow { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-family: var(--font-display); font-stretch: 78%; font-weight: 800; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance; }
+  .meta { margin: 0; color: var(--muted); font-size: 15px; max-width: 70ch; }
+  .meta strong { color: var(--ink); font-weight: 600; }
+
+  section { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  h2 { margin: 0; font-family: var(--font-display); font-stretch: 85%; font-weight: 750; font-size: 1.75rem; line-height: 1.15; text-wrap: balance; }
+  h3 { margin: 8px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; text-wrap: balance; }
+  p { margin: 0; max-width: 72ch; }
+  ul.points { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; max-width: 74ch; }
+  ul.points li::marker { color: var(--accent); }
+
+  .glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .stat .n { font-family: var(--font-display); font-stretch: 80%; font-weight: 800; font-size: 2rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: 14px; color: var(--muted); line-height: 1.4; }
+  .stat .bad { color: var(--crit); }
+
+  .callout { background: var(--accent-soft); border-radius: 6px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; max-width: 80ch; }
+  .callout h3 { margin: 0; }
+  .callout ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); max-width: 100%; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; letter-spacing: 0.02em; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  td .url { font-size: 12.5px; }
+
+  .group { display: flex; flex-direction: column; gap: 12px; }
+  .group-head { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .group-head h3 { margin: 0; }
+  .count { font-size: 13px; color: var(--muted); }
+  .finding { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--sev); border-radius: 4px 6px 6px 4px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .finding .head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .finding .id { font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; color: var(--sev); border: 1px solid var(--sev); border-radius: 3px; padding: 0 6px; line-height: 1.6; white-space: nowrap; }
+  .finding h4 { margin: 0; font-family: var(--font-body); font-weight: 600; font-size: 1rem; line-height: 1.4; flex: 1 1 18rem; }
+  .finding p { color: var(--ink); }
+  .finding p + p { color: var(--muted); }
+  .sev-crit { --sev: var(--crit); }
+  .sev-high { --sev: var(--high); }
+  .sev-med { --sev: var(--med); }
+  .sev-low { --sev: var(--low); }
+  .sev-new { --sev: var(--accent); }
+  .pill { font-family: var(--font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sev); border: 1px solid var(--sev); padding: 1px 8px; border-radius: 999px; }
+
+  ol.fixes { margin: 0; padding: 0; list-style: none; counter-reset: fix; display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line); }
+  ol.fixes li { counter-increment: fix; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  ol.fixes li::before { content: counter(fix); font-family: var(--font-display); font-stretch: 80%; font-weight: 800; font-size: 1.4rem; color: var(--accent); line-height: 1.2; }
+  ol.fixes strong { font-weight: 600; }
+  ol.fixes .refs { display: block; font-size: 13px; color: var(--muted); }
+
+  .good li::marker { color: var(--good); }
+  footer { border-top: 1px solid var(--line); padding-top: 18px; font-size: 13.5px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+  .ar { font-family: var(--font-ar); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media print { .toc { display: none; } .layout { grid-template-columns: 1fr; } .finding { break-inside: avoid; } }
+</style>
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">propertyfinder.eg · SEO audit</p>
+    <h1>Commercial pages: hierarchy, indexing and rankings</h1>
+    <p class="meta">Audited <strong>9 November 2026</strong>, updated <strong>1 December 2026</strong> with Google Search Console data and the site's public location API. Scope: the commercial rent and commercial buy sections, in English and Arabic.</p>
+    <p class="meta">Rankings are tracked live in the <a href="https://claude.ai/artifact/YG9mKTXuXDztS4QbLFQ9Tb">PF Egypt Rank Tracker</a> dashboard, which needs Search Console access to propertyfinder.eg.</p>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <p>Contents</p>
+      <ol>
+        <li><a href="#glance">At a glance</a></li>
+        <li><a href="#hierarchy">How the hierarchy works</a></li>
+        <li><a href="#performance">Search performance</a></li>
+        <li><a href="#findings">Site findings</a></li>
+        <li><a href="#location">Location data findings</a></li>
+        <li><a href="#working">What works well</a></li>
+        <li><a href="#fixes">Fixes in priority order</a></li>
+        <li><a href="#numbers">Reference numbers</a></li>
+        <li><a href="#method">How this was checked</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section id="glance" aria-labelledby="glance-h">
+        <h2 id="glance-h">At a glance</h2>
+        <div class="glance">
+          <div class="stat"><span class="n">3,469</span><span class="l">English commercial URLs in the XML sitemaps, mirrored by 3,467 in Arabic</span></div>
+          <div class="stat"><span class="n">92%</span><span class="l">of them are area pages that no city page links to</span></div>
+          <div class="stat"><span class="n bad">15.5</span><span class="l">average Google position in November, down from 11.2 in October</span></div>
+          <div class="stat"><span class="n bad">−21%</span><span class="l">clicks in November against October, with impressions flat</span></div>
+        </div>
+        <div class="callout">
+          <h3>The three changes that matter most</h3>
+          <ol>
+            <li><strong>Stop serving empty pages as indexable.</strong> Cap pagination at the last real page, and return 404 or noindex for any city or location with no listings.</li>
+            <li><strong>Link city pages to their area pages,</strong> ordered by listing count, so the area layer gets link equity from its parent.</li>
+            <li><strong>Give each broad query one target page.</strong> Several pages split searches like "warehouse" and "محلات للايجار", and shops and retail spaces duplicate each other.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="hierarchy" aria-labelledby="hierarchy-h">
+        <h2 id="hierarchy-h">How the hierarchy actually works</h2>
+        <p>The commercial section has four logical levels but only two URL path levels. Location below city is joined into the file name instead of the path.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Level</th><th>URL pattern</th><th class="num">Pages in XML sitemap</th></tr></thead>
+            <tbody>
+              <tr><td>Country and type</td><td><span class="url">/en/commercial-rent/{type}-for-rent.html</span></td><td class="num">73</td></tr>
+              <tr><td>City and type</td><td><span class="url">/en/commercial-rent/{city}/{type}-for-rent.html</span></td><td class="num">193</td></tr>
+              <tr><td>City, type and area</td><td><span class="url">/en/commercial-rent/{city}/{type}-for-rent-{area}-{subarea}-{street}.html</span></td><td class="num">3,203</td></tr>
+              <tr><td>Listing</td><td><span class="url">/en/plp/commercial-rent/{slug}-{id}.html</span></td><td class="num">not in these sitemaps</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="points">
+          <li><strong>File names carry up to five location levels.</strong> There is no path-based area level, so <span class="url">/en/commercial-rent/cairo/new-cairo-city/offices-for-rent.html</span> returns 404. Median URL length is 116 characters.</li>
+          <li><strong>43 property types, 21 of them "furnished" variants.</strong> Furnished pages are 771 of the 3,469 English URLs and include weak combinations such as furnished factories and furnished land.</li>
+          <li><strong>12 cities have commercial sitemaps.</strong> Cairo, Giza and Alexandria hold 93% of the URLs. The other nine have 2 to 42 pages each.</li>
+          <li><strong>Arabic mirrors English one to one,</strong> with reciprocal hreflang. Arabic URLs run 415 to 580 characters once percent-encoded, and the hreflang x-default points to Arabic.</li>
+        </ul>
+      </section>
+
+      <section id="performance" aria-labelledby="performance-h">
+        <h2 id="performance-h">Search performance</h2>
+        <p>Google Search Console, web search, searchers in Egypt, commercial pages in both languages.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Commercial pages</th><th class="num">4 to 31 Oct</th><th class="num">1 to 28 Nov</th><th class="num">Change</th></tr></thead>
+            <tbody>
+              <tr><td>Clicks</td><td class="num">1,610</td><td class="num">1,268</td><td class="num">−21%</td></tr>
+              <tr><td>Impressions</td><td class="num">82,616</td><td class="num">81,996</td><td class="num">−0.8%</td></tr>
+              <tr><td>Click-through rate</td><td class="num">1.95%</td><td class="num">1.55%</td><td class="num">−0.40 points</td></tr>
+              <tr><td>Average position</td><td class="num">11.2</td><td class="num">15.5</td><td class="num">4.2 worse</td></tr>
+              <tr><td>Queries in the top 10</td><td class="num">3,280</td><td class="num">3,086</td><td class="num">−194</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="points">
+          <li><strong>Visibility held but rankings fell.</strong> Google still shows the pages as often, but lower down, and fewer people click.</li>
+          <li><strong>The drop concentrates on certain days.</strong> Daily average position sat around 9 to 11 on most November days and jumped to about 20 or worse on 2, 3, 10, 16, 17, 23, 24 and 28 November. Those were mostly the highest-impression days, when the pages showed for many more searches at deep positions.</li>
+          <li><strong>Commercial is a small share of search traffic.</strong> About 1,300 clicks in November, against about 174,000 for the whole site from Egypt.</li>
+        </ul>
+        <div class="group">
+          <article class="finding sev-new">
+            <div class="head"><span class="id">D1</span><h4>Several pages split broad queries</h4></div>
+            <p>For many high-volume queries, two or more different pages each take at least 15% of the impressions, counting English and Arabic versions as one page. Examples: "warehouse" with 4 pages, "showroom" with 3, and <span lang="ar" dir="rtl">"محلات للايجار"</span>, <span lang="ar" dir="rtl">"محل للايجار"</span> and <span lang="ar" dir="rtl">"مخزن للايجار"</span> with 2 each.</p>
+            <p>No single page becomes the clear answer, which holds all of them down.</p>
+          </article>
+          <article class="finding sev-new">
+            <div class="head"><span class="id">D2</span><h4>Shop searches in the Administrative Capital spread across 23 pages</h4></div>
+            <p>In November the query <span lang="ar" dir="rtl">"اسعار المحلات التجارية العاصمة الادارية"</span> (shop prices in the Administrative Capital) showed 23 different commercial pages. The New Capital shops page ranked 6.5. A near-identical retail spaces page for the same place ranked 15.9. The rest, mostly sub-area and other-type pages, sat between 48 and 99.</p>
+            <p>This is the shops versus retail spaces overlap (finding M4) costing rankings in practice.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="findings" aria-labelledby="findings-h">
+        <h2 id="findings-h">Site findings</h2>
+        <p>From live checks of robots.txt, all 24 commercial XML sitemaps, 28 HTML sitemap pages, every city page, all Cairo type pages, 45 random area pages and targeted edge cases.</p>
+
+        <div class="group">
+          <div class="group-head sev-crit"><span class="pill">Critical</span><span class="count">3 findings</span></div>
+          <article class="finding sev-crit">
+            <div class="head"><span class="id">C1</span><h4>Pagination never ends, and every page is indexable</h4></div>
+            <p>Any page number returns HTTP 200 with index,follow and a self canonical, far past the last real page. Cairo commercial rent has about 441 real pages, yet page 500 and page 10000 both return indexable empty pages. robots.txt allows standalone <code>?page=</code>, so this is a crawl trap on every commercial list page.</p>
+            <p>page=0 already returns 404 and page=abc canonicalises to page 1, so the fix is only a bounds check.</p>
+          </article>
+          <article class="finding sev-crit">
+            <div class="head"><span class="id">C2</span><h4>Empty city pages are live and indexable</h4></div>
+            <p>Any valid city returns a full indexable page even with zero listings. Confirmed empty and indexable: Matrouh, Port Said, Al Gharbeya, Luxor and Aswan for both rent and buy, El Esmailia rent and South Sinai buy.</p>
+            <p>Area pages need five listings to enter the sitemap, but city pages have no threshold. Finding L3 shows the same applies to every location level.</p>
+          </article>
+          <article class="finding sev-crit">
+            <div class="head"><span class="id">C3</span><h4>City pages don't link to any area page</h4></div>
+            <p>The Cairo, Giza and Alexandria pages link to 19 type pages, 5 sibling cities, the HTML sitemap and pagination, and to no area pages. The area layer, 92% of the section, is reachable only through type pages and sitemaps.</p>
+            <p>For queries like "commercial for rent in New Cairo" or "shops for rent in Sheikh Zayed", the parent page passes no equity down.</p>
+          </article>
+        </div>
+
+        <div class="group">
+          <div class="group-head sev-high"><span class="pill">High</span><span class="count">6 findings</span></div>
+          <article class="finding sev-high">
+            <div class="head"><span class="id">H1</span><h4>The HTML sitemap covers only 44% of the section</h4></div>
+            <p>HTML sitemap pages list 1,517 commercial URLs against 3,469 in the XML sitemaps. Cairo rent shows 413 of 1,085. There is no HTML sitemap index: <span class="url">/en/h-sitemap</span> returns 404.</p>
+          </article>
+          <article class="finding sev-high">
+            <div class="head"><span class="id">H2</span><h4>HTML sitemap pagination is also unbounded and indexable</h4></div>
+            <p>Pages past the last real one, such as Cairo rent page-6 and Alexandria rent page-2, return indexable empty pages.</p>
+          </article>
+          <article class="finding sev-high">
+            <div class="head"><span class="id">H3</span><h4>Every HTML sitemap page links to a broken copy of itself</h4></div>
+            <p>Each page links to <span class="url">/en/h-sitemap/commercial-rent/Cairo</span> with a capital C, which returns 404. This repeats on all 28 pages checked.</p>
+          </article>
+          <article class="finding sev-high">
+            <div class="head"><span class="id">H4</span><h4>404 type pages are linked and carry index tags</h4></div>
+            <p>Type pages with no listings return 404 but still render a title, self canonical and index,follow. The Cairo commercial rent page links straight to one of them, staff accommodation for rent.</p>
+          </article>
+          <article class="finding sev-high">
+            <div class="head"><span class="id">H5</span><h4>Furnished buy pages share titles with unfurnished ones</h4></div>
+            <p>On commercial buy, furnished pages drop "Furnished" from the title, so "Shops for sale in Sheikh Zayed Compounds" appears twice. The rent side gets this right. About 350 pages are affected.</p>
+          </article>
+          <article class="finding sev-high">
+            <div class="head"><span class="id">H6</span><h4>Deep area titles lose their parent location</h4></div>
+            <p>Titles name only the last place: "Offices for rent in District 2", "Clinics for sale in Al Karma 4". None mention New Cairo or Sheikh Zayed, which leaves users and search engines without a city or area signal.</p>
+          </article>
+        </div>
+
+        <div class="group">
+          <div class="group-head sev-med"><span class="pill">Medium</span><span class="count">9 findings</span></div>
+          <article class="finding sev-med">
+            <div class="head"><span class="id">M0</span><h4>A misspelled Heliopolis URL duplicates the real one</h4></div>
+            <p>The Cairo offices page links to both <span class="url">offices-for-rent-heiopolis-masr-el-gedida.html</span> and the correct spelling. Both show the same 221 listings, and the misspelling canonicalises to the correct page. The location API has no "heiopolis" entry, so the link block generates the typo.</p>
+          </article>
+          <article class="finding sev-med">
+            <div class="head"><span class="id">M1</span><h4>"Nearby cities" are not geographic</h4></div>
+            <p>Cairo's nearby block links to Al Daqahlya, Alexandria, Demyat, Red Sea and Sharqia, and leaves out the neighbouring Giza and Qalyubia, which have the second and fourth largest commercial inventories.</p>
+          </article>
+          <article class="finding sev-med">
+            <div class="head"><span class="id">M2</span><h4>Area links on type pages are alphabetical</h4></div>
+            <p>The Cairo offices page links 25 areas in alphabetical order, so Abdeen and Attaba come before New Cairo, Nasr City and Maadi, where the listings are.</p>
+          </article>
+          <article class="finding sev-med">
+            <div class="head"><span class="id">M3</span><h4>Furnished pages are near-orphans</h4></div>
+            <p>The city page links to no furnished pages and the Cairo offices page links to one. The 771 furnished pages rely on sitemaps for discovery.</p>
+          </article>
+          <article class="finding sev-med">
+            <div class="head"><span class="id">M4</span><h4>Residential types sit inside the commercial taxonomy</h4></div>
+            <p>Villas, iVillas, hotel apartments, farms and staff accommodation all have commercial pages that compete with residential ones. Shops and retail spaces are separate types with the same intent, and finding D2 shows the cost.</p>
+          </article>
+          <article class="finding sev-med">
+            <div class="head"><span class="id">M5</span><h4>Residential projects appear in commercial results</h4></div>
+            <p>The Cairo commercial rent grid shows promo cards for residential off-plan projects with bedroom counts, which hurts relevance and adds residential links to every commercial list page.</p>
+          </article>
+          <article class="finding sev-med">
+            <div class="head"><span class="id">M6</span><h4>The header links only commercial rent</h4></div>
+            <p>Commercial buy is reachable only through the toggle on the commercial rent page.</p>
+          </article>
+          <article class="finding sev-med">
+            <div class="head"><span class="id">M7</span><h4>Empty HTML sitemap pages have the wrong title</h4></div>
+            <p><span class="url">/en/h-sitemap/commercial-buy/matrouh</span> is indexable, has no links, and is titled "Rent in the Cairo - sitemap".</p>
+          </article>
+          <article class="finding sev-med">
+            <div class="head"><span class="id">M8</span><h4>H1 and title wording come from two templates</h4></div>
+            <p>Some H1s say "Commercial Shops for rent in X" while the title drops "Commercial". Others match.</p>
+          </article>
+        </div>
+
+        <div class="group">
+          <div class="group-head sev-low"><span class="pill">Low</span><span class="count">4 findings</span></div>
+          <ul class="points">
+            <li><strong>lastmod is meaningless.</strong> All 6,938 sitemap entries carry the same day's date.</li>
+            <li><strong>Some URL variants 404 instead of redirecting.</strong> URLs without a language prefix, and bare city URLs like <span class="url">/en/commercial-rent/cairo</span>, return 404.</li>
+            <li><strong>Pages are heavy.</strong> The Cairo list page is 1.2 MB of HTML, including a 380 KB data blob.</li>
+            <li><strong>Area pages don't link across types.</strong> Offices in District 2 doesn't link to shops or clinics in District 2.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="location" aria-labelledby="location-h">
+        <h2 id="location-h">Location data findings</h2>
+        <p>From a full pull of the public location API on 9 November, checked again on 1 December.</p>
+        <div class="group">
+          <article class="finding sev-high">
+            <div class="head"><span class="id">L1</span><h4>The location tree is being restructured right now</h4></div>
+            <p>Cairo has been relabelled from city to governorate, and New Cairo City from town to city. URLs still use <span class="url">/cairo/</span>, so search is unaffected for now. If URLs follow the new labels, every Cairo and New Cairo page moves.</p>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Location type</th><th class="num">9 Nov</th><th class="num">1 Dec</th></tr></thead>
+                <tbody>
+                  <tr><td>All locations</td><td class="num">40,729</td><td class="num">40,647</td></tr>
+                  <tr><td>Compounds</td><td class="num">926</td><td class="num">1,010</td></tr>
+                  <tr><td>Sub-districts</td><td class="num">1,401</td><td class="num">1,296</td></tr>
+                  <tr><td>Districts</td><td class="num">1,348</td><td class="num">1,320</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="finding sev-high">
+            <div class="head"><span class="id">L2</span><h4>A New Cairo URL redirects to an unrelated compound, then fails</h4></div>
+            <p><span class="url">/en/commercial-rent/new-cairo-city/properties-for-rent.html</span> returns a 308 redirect to <span class="url">/en/commercial-rent/new-cairo-city-orla-residence/properties-for-rent.html</span>, which returns 404. The slug resolver seems to pick the closest location name instead of failing cleanly.</p>
+          </article>
+          <article class="finding sev-crit">
+            <div class="head"><span class="id">L3</span><h4>Every location produces an indexable empty page</h4></div>
+            <p>The "all commercial properties" page exists for any valid location, with or without listings. Zeinhom and Hay El Marg in Cairo, and Atfih in Giza, return 200, index,follow, a self canonical and zero listings. With about 40,600 locations, two sections and two languages, the possible number of empty indexable pages is very large.</p>
+            <p>A type in an area with no listings shows the whole city's results with the city page as canonical. That avoids indexing but still serves a near-duplicate.</p>
+          </article>
+          <article class="finding sev-med">
+            <div class="head"><span class="id">L4</span><h4>The same place exists twice</h4></div>
+            <p>Duplicate pairs with separate pages include Atfih and Atfeeh in Giza, "AT-East" and "At East" in Mostakbal City, "The Harv" and "HARV Compound" in Sheikh Zayed, "Club Hills" and "Compound Club Hills", "Al Gamaa Street" and "Al Gamaa District" in Mansoura, and "Banisuef" and "Banisuef City".</p>
+          </article>
+          <article class="finding sev-med">
+            <div class="head"><span class="id">L5</span><h4>Eleven English slugs belong to two locations each</h4></div>
+            <p>Aswan, Luxor, Qena and Banisuef share a slug with a town inside them. Dar El Salam, Shobra Al Khaimah, Mit El Ezz and Al Adwa exist in two cities each. Two district slugs are shared with sub-districts that have Arabic names, and "AT-East" and "At East" share one slug.</p>
+          </article>
+          <article class="finding sev-low">
+            <div class="head"><span class="id">L6</span><h4>English location data has Arabic names and stray spaces</h4></div>
+            <p>Three locations have Arabic names in the English data, including <span lang="ar" dir="rtl">"بوابة النعيم"</span> and <span lang="ar" dir="rtl">"جل"</span>, which then show in English breadcrumbs and titles. 549 names have leading, trailing or double spaces.</p>
+          </article>
+          <article class="finding sev-med">
+            <div class="head"><span class="id">L7</span><h4>Arabic URL slugs have errors</h4></div>
+            <p>Bulk sale units read <span lang="ar" dir="rtl">"وحدات-مجمعة-للبيع-للبيع"</span>, with "for sale" twice. iVillas stays in English as "ivillas". Bulk rent units use <span lang="ar" dir="rtl">"للإيجار"</span> with a hamza, while every section URL uses <span lang="ar" dir="rtl">"للايجار"</span>. Shops (<span lang="ar" dir="rtl">"محلات-تجارية"</span>) and retail spaces (<span lang="ar" dir="rtl">"محلات"</span>) are nearly identical.</p>
+          </article>
+          <article class="finding sev-low">
+            <div class="head"><span class="id">L8</span><h4>The sitemap isn't missing valuable pages</h4></div>
+            <p>80 sampled towns and districts in Cairo, Giza and Alexandria with no commercial page had at most 3 live listings each, so the five-listing threshold for area pages works.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="working" aria-labelledby="working-h">
+        <h2 id="working-h">What works well</h2>
+        <ul class="points good">
+          <li>Canonicals are self-referencing and correct on every sampled page, and tracking and filter parameters canonicalise to the clean URL.</li>
+          <li>Made-up city, type and area slugs return a true 404 with noindex.</li>
+          <li>Area pages need five listings to enter the sitemap. The 45-page sample had no thin pages, from 5 to 1,791 listings.</li>
+          <li>Structured data is rich: breadcrumbs with the full location chain, item lists with offers, city and country entities, and agents.</li>
+          <li>Area pages link up to their parents, across to siblings and down to children. The gap is at the city level only.</li>
+          <li>hreflang pairs between English and Arabic are complete and reciprocal, and robots.txt blocks faceted search parameters.</li>
+        </ul>
+      </section>
+
+      <section id="fixes" aria-labelledby="fixes-h">
+        <h2 id="fixes-h">Fixes in priority order</h2>
+        <ol class="fixes">
+          <li><span><strong>Cap pagination.</strong> Return 404, or redirect to the last real page, beyond the result count on list pages and HTML sitemap pages. <span class="refs">C1, H2</span></span></li>
+          <li><span><strong>Gate city pages.</strong> Return 404, or noindex and unlink, for any city under five listings. <span class="refs">C2</span></span></li>
+          <li><span><strong>Add an area link block to city pages,</strong> the top 20 to 30 areas by listing count. <span class="refs">C3, M2</span></span></li>
+          <li><span><strong>Fix the 404-with-index template,</strong> and only link types that have listings in that city. <span class="refs">H4</span></span></li>
+          <li><span><strong>Put "Furnished" in buy-side furnished titles.</strong> <span class="refs">H5</span></span></li>
+          <li><span><strong>Add the parent location to deep titles,</strong> for example "Offices for rent in District 2, New Cairo City". <span class="refs">H6</span></span></li>
+          <li><span><strong>Fix the misspelled Heliopolis link</strong> in the area link block, and 301 the misspelled URL. <span class="refs">M0</span></span></li>
+          <li><span><strong>Fix the HTML sitemap:</strong> lowercase the self link, add an index page, cover the full section, and fix or remove empty pages. <span class="refs">H1, H3, M7</span></span></li>
+          <li><span><strong>Make nearby cities geographic</strong> and order area links by inventory. <span class="refs">M1, M2</span></span></li>
+          <li><span><strong>Review the commercial taxonomy</strong> with product: which residential types belong, and whether shops and retail spaces merge. <span class="refs">M4, D2</span></span></li>
+          <li><span><strong>Stop showing residential projects</strong> in commercial results. <span class="refs">M5</span></span></li>
+          <li><span><strong>Add commercial buy to the header.</strong> <span class="refs">M6</span></span></li>
+          <li><span><strong>Treat the location restructuring as a URL migration.</strong> Decide whether Cairo and New Cairo URLs change, prepare a full 301 map first if they do, and fix the New Cairo redirect. <span class="refs">L1, L2</span></span></li>
+          <li><span><strong>Apply the five-listing rule to every location page,</strong> not only to sitemap inclusion. <span class="refs">L3, C2</span></span></li>
+          <li><span><strong>Merge duplicate locations</strong> and make every slug unique, with 301s from retired URLs. <span class="refs">L4, L5</span></span></li>
+          <li><span><strong>Fix the Arabic slugs,</strong> with 301s. <span class="refs">L7</span></span></li>
+          <li><span><strong>Pick one target page per broad query,</strong> point internal links at it, and merge shops with retail spaces. <span class="refs">D1, D2</span></span></li>
+          <li><span><strong>Investigate the November ranking drop</strong> in the rank tracker, starting with the days when position jumped above 20. <span class="refs">Search performance</span></span></li>
+        </ol>
+      </section>
+
+      <section id="numbers" aria-labelledby="numbers-h">
+        <h2 id="numbers-h">Reference numbers</h2>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Measure, 9 November 2026</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>English commercial URLs in XML sitemaps</td><td class="num">3,469</td></tr>
+              <tr><td>Arabic commercial URLs in XML sitemaps</td><td class="num">3,467</td></tr>
+              <tr><td>Country, city and area pages</td><td class="num">73 / 193 / 3,203</td></tr>
+              <tr><td>Furnished-variant pages</td><td class="num">771</td></tr>
+              <tr><td>Property types / location paths</td><td class="num">43 / 693</td></tr>
+              <tr><td>Cities with commercial sitemaps</td><td class="num">12</td></tr>
+              <tr><td>URLs in HTML sitemaps</td><td class="num">1,517</td></tr>
+              <tr><td>Empty but indexable city pages found</td><td class="num">13</td></tr>
+              <tr><td>Cairo commercial listings, rent / buy</td><td class="num">11,023 / 5,217</td></tr>
+              <tr><td>Giza commercial listings, rent / buy</td><td class="num">3,481 / 4,057</td></tr>
+              <tr><td>Alexandria commercial listings, rent / buy</td><td class="num">690 / 565</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Cairo listings by property type</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Type</th><th class="num">Rent</th><th class="num">Buy</th></tr></thead>
+            <tbody>
+              <tr><td>Offices</td><td class="num">8,725</td><td class="num">3,183</td></tr>
+              <tr><td>Shops</td><td class="num">408</td><td class="num">555</td></tr>
+              <tr><td>Retail spaces</td><td class="num">398</td><td class="num">534</td></tr>
+              <tr><td>Clinics</td><td class="num">479</td><td class="num">408</td></tr>
+              <tr><td>Whole buildings</td><td class="num">336</td><td class="num">228</td></tr>
+              <tr><td>Full floors</td><td class="num">129</td><td class="num">35</td></tr>
+              <tr><td>Co-working spaces</td><td class="num">114</td><td class="num">0</td></tr>
+              <tr><td>Half floors</td><td class="num">96</td><td class="num">9</td></tr>
+              <tr><td>Villas</td><td class="num">79</td><td class="num">16</td></tr>
+              <tr><td>Warehouses</td><td class="num">77</td><td class="num">9</td></tr>
+              <tr><td>Factories</td><td class="num">60</td><td class="num">36</td></tr>
+              <tr><td>Restaurants</td><td class="num">47</td><td class="num">48</td></tr>
+              <tr><td>Showrooms</td><td class="num">46</td><td class="num">43</td></tr>
+              <tr><td>Medical facilities</td><td class="num">19</td><td class="num">51</td></tr>
+              <tr><td>Bulk units</td><td class="num">10</td><td class="num">0</td></tr>
+              <tr><td>Land</td><td class="num">6</td><td class="num">28</td></tr>
+              <tr><td>iVillas</td><td class="num">4</td><td class="num">0</td></tr>
+              <tr><td>Cafeterias</td><td class="num">3</td><td class="num">2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer id="method">
+        <p><strong>How this was checked.</strong> Live HTTP requests to propertyfinder.eg with a desktop browser user agent, reading status codes, robots tags, canonicals, hreflang, structured data and links. Performance figures come from Google Search Console with the property owner's access. Location data comes from the site's public location API. Listing counts are as of the audit dates and change daily.</p>
+      </footer>
+    </main>
+  </div>
+</div>
+</body>
+</html>
