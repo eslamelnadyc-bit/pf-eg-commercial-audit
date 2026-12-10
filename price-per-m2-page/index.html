@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price per m² page – design mockup v2</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1d2433; --ink-2:#4b5565; --muted:#7a8494; --line:#e4e7ec;
+  --accent:#e8453c; --accent-soft:#fdecea; --accent-ink:#b8302a;
+  --up:#16794c; --up-soft:#e7f5ee; --blue:#2b59c3; --blue-soft:#eaf0fb; --gold:#9a6700; --gold-soft:#fff4d6;
+  --seo:#6d28d9; --seo-soft:#f1eafe; --r:14px; --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:16px;line-height:1.7}
+a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* mock controls */
+.mockbar{background:#111827;color:#e5e7eb;font-size:13px;padding:8px 0}
+.mockbar .wrap{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mockbar .ctrls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mockbar button,.mockbar select{font:inherit;font-weight:600;border:0;border-radius:999px;padding:5px 12px;cursor:pointer}
+.mockbar button{background:var(--seo);color:#fff}
+.mockbar button[aria-pressed="true"]{background:#a78bfa;color:#111827}
+.mockbar select{background:#374151;color:#fff}
+
+header.site{background:#fff;border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.logo{font-weight:700;color:var(--accent);font-size:19px}
+header.site nav{display:flex;gap:18px;font-size:14px;color:var(--ink-2)}
+@media (max-width:720px){header.site nav{display:none}}
+
+/* breadcrumb */
+.crumbs{font-size:13px;color:var(--muted);padding:14px 0 0}
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.crumbs li:not(:last-child)::after{content:"‹";margin-inline-start:6px;color:#b0b7c3}
+.crumbs li:last-child{color:var(--ink)}
+
+/* hero */
+.hero h1{font-size:clamp(24px,3.4vw,34px);line-height:1.35;margin:8px 0 6px}
+.trust{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--ink-2)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--up)}
+
+/* answer box */
+.answer{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;position:relative}
+.types{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.types button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 14px;cursor:pointer;color:var(--ink-2)}
+.types button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.types button small{display:inline-block;font-weight:500;opacity:.75;margin-inline-start:8px}
+p.lead{margin:0 0 14px;font-size:17px}
+p.lead strong{color:var(--accent-ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fcfcfd}
+.kpi .lbl{font-size:13px;color:var(--ink-2)}
+.kpi .val{font-size:24px;font-weight:700;margin-top:2px}
+.kpi .val small{font-size:13px;font-weight:500;color:var(--muted)}
+.kpi .sub{font-size:12.5px;color:var(--muted)}
+.kpi.main{background:var(--accent-soft);border-color:#f6c9c5}
+.kpi.main .val{color:var(--accent-ink)}
+.chip-up{display:inline-block;background:var(--up-soft);color:var(--up);border-radius:999px;padding:0 8px;font-size:12.5px;font-weight:600}
+/* percentile track */
+.range{margin:16px 2px 6px}
+.range .lbls{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.track{position:relative;height:12px;border-radius:99px;background:#eef0f3;margin:22px 0 6px}
+.track .iqr{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#f6b8b3,#e8453c,#f6b8b3)}
+.track .med{position:absolute;top:-6px;width:4px;height:24px;background:var(--ink);border-radius:2px;transform:translateX(50%)}
+.track .medlbl{position:absolute;top:-24px;transform:translateX(50%);font-size:12px;font-weight:700;white-space:nowrap}
+.extremes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:14px}
+.extremes span{background:#f4f6f8;border-radius:8px;padding:4px 10px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:9px 14px;font-weight:600;font-size:14.5px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(.97)}
+
+/* toc */
+.toc{position:sticky;top:0;z-index:5;background:rgba(246,247,249,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:18px -16px 0;padding:0 16px}
+.toc ul{list-style:none;margin:0;padding:10px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.toc a{display:block;white-space:nowrap;font-size:13.5px;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-2)}
+.toc a[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* layout */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;padding-bottom:40px}
+.grid>*{min-width:0}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.sticky{position:static!important}}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-top:20px;scroll-margin-top:60px}
+@media (max-width:640px){section.card{padding:16px}.answer{padding:14px}.kpi .val{font-size:20px}}
+section.card h2{font-size:21px;margin:0 0 4px;line-height:1.4}
+.intro{margin:0 0 14px;color:var(--ink-2);font-size:15px}
+h3{font-size:16px;margin:16px 0 8px}
+
+/* tables */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+caption{text-align:start;font-size:12.5px;color:var(--muted);padding-bottom:6px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+thead th{font-size:12.5px;color:var(--muted);font-weight:600;background:#fafbfc}
+tbody th{font-weight:500}
+td.bar{width:24%;min-width:110px}
+.barbg{height:8px;border-radius:99px;background:#eef0f3;overflow:hidden}
+.barfg{height:100%;background:var(--accent);border-radius:99px}
+tr.hl>*{background:#fff8f7;font-weight:600}
+.up{color:var(--up);font-weight:600}
+.tag-land{font-size:11.5px;background:var(--gold-soft);color:var(--gold);border-radius:6px;padding:0 6px;margin-inline-start:6px;font-weight:600}
+
+/* trend */
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.stats>div{flex:1;min-width:90px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.stats .l{font-size:12.5px;color:var(--muted)} .stats .v{font-weight:700;color:var(--up)}
+.chart-tabs{display:flex;gap:6px;margin-bottom:6px}
+.chart-tabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.chart-tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+details.data{margin-top:8px;font-size:14px}
+details.data summary{cursor:pointer;color:var(--blue)}
+
+/* sub-location variants */
+.variant{display:none} .variant.on{display:block}
+.subtabs{display:flex;gap:6px;margin-bottom:10px}
+.subtabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.subtabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.devcard{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.devlogo{width:48px;height:48px;border-radius:10px;background:#e9edf3;flex:none}
+.gap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.gap div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+
+/* drivers */
+.drivers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:760px){.drivers{grid-template-columns:1fr}}
+.driver{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.driver h3{margin:0 0 8px;font-size:15px}
+.driver ul{list-style:none;margin:0;padding:0;font-size:14px}
+.driver li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.driver li:last-child{border-bottom:0}
+.driver.pay{background:var(--gold-soft);border-color:#f0d38a}
+.driver .note{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+
+/* estimator */
+.est{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+@media (max-width:640px){.est{grid-template-columns:1fr}}
+.est label{font-size:13px;color:var(--ink-2);display:block;margin-bottom:4px}
+.est input,.est select{width:100%;font:inherit;padding:9px 10px;border:1px solid #cfd4dc;border-radius:10px;background:#fff}
+.est-out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media (max-width:640px){.est-out{grid-template-columns:1fr}}
+.est-out div{background:var(--blue-soft);border-radius:12px;padding:10px 12px}
+.est-out .l{font-size:12.5px;color:var(--ink-2)} .est-out .v{font-size:18px;font-weight:700}
+
+/* listings */
+.listings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.listings{grid-template-columns:1fr}}
+.lcard{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.lcard .ph{height:110px;background:linear-gradient(135deg,#dfe5ee,#c9d3e1);display:flex;justify-content:space-between;align-items:flex-start;padding:8px}
+.lcard .val{font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--up-soft);color:var(--up)}
+.lcard .val.mid{background:#fff;color:var(--ink)}
+.lcard .ver{font-size:12px;background:#fff;border-radius:6px;padding:1px 8px;color:var(--blue);font-weight:600}
+.lcard .bd{padding:10px 12px;font-size:14px}
+.lcard .pr{font-weight:700;font-size:16px}
+.lcard .specs{display:flex;gap:10px;color:var(--ink-2);font-size:13px}
+.lcard .pm{color:var(--muted);font-size:12.5px}
+.links-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{font-size:13.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;color:var(--ink)}
+
+/* entity grid + faq */
+.egrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.egrid{grid-template-columns:1fr}}
+.egrid div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.egrid .l{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span,.chips a{font-size:13px;background:#f4f6f8;border-radius:999px;padding:2px 10px;color:var(--ink)}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:8px 0 0;color:var(--ink-2)}
+
+/* aside */
+aside .box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-top:20px}
+aside h2{font-size:16px;margin:0 0 10px}
+aside ul{list-style:none;margin:0;padding:0;font-size:14px}
+aside .hubs li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+aside .hubs li:last-child{border-bottom:0}
+aside .hubs .np{background:#f4f6f8;border-radius:999px;padding:0 8px;font-size:12.5px}
+aside .hubs .lvl{font-size:11.5px;color:var(--muted)}
+.sticky{position:sticky;top:64px}
+.conv .big{font-size:26px;font-weight:700}
+.conv .btn{width:100%;justify-content:center;margin-top:8px}
+.method li{margin-bottom:6px;font-size:13.5px;color:var(--ink-2)}
+.expert{display:flex;gap:10px;align-items:center;margin-top:10px}
+.avatar{width:40px;height:40px;border-radius:50%;background:#d9dee7;flex:none}
+
+footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size:13px;color:var(--muted)}
+
+/* SEO layer */
+.seo{display:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.5;direction:ltr;text-align:left;background:var(--seo-soft);color:var(--seo);border:1px dashed #b794f4;border-radius:8px;padding:6px 8px;margin:0 0 10px}
+.seo b{color:#4c1d95}
+body.annot .seo{display:block}
+body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px dashed #c4b5fd;outline-offset:3px}
+</style>
+</head>
+<body>
+
+<div class="mockbar"><div class="wrap">
+  <span>Mockup v2 · Price per m² template · example: التجمع الخامس · <b>numbers are illustrative</b></span>
+  <span class="ctrls">
+    <label for="tier">Block 7 variant:</label>
+    <select id="tier"><option value="city">City / district page</option><option value="compound">Compound page</option><option value="gov">Gov housing / sub-district</option></select>
+    <button id="seoToggle" aria-pressed="false" type="button">Show SEO layer</button>
+  </span>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <span class="logo">Property Finder</span>
+  <nav aria-label="القائمة الرئيسية"><span>شراء</span><span>إيجار</span><span>تجاري</span><span>مشاريع جديدة</span><span>أسعار العقارات</span><span>دليل المناطق</span></nav>
+</div></header>
+
+<main class="wrap" id="main">
+
+  <!-- 1. Breadcrumb -->
+  <nav class="crumbs" aria-label="مسار التنقل">
+    <div class="seo"><b>1 · Breadcrumb</b> · inside &lt;main&gt; · up to 4 levels: Egypt › governorate › city › area/compound · every crumb = a price page (links UP) · schema hook: BreadcrumbList</div>
+    <ol>
+      <li><a href="#">أسعار العقارات في مصر</a></li>
+      <li><a href="#">القاهرة</a></li>
+      <li><a href="#">القاهرة الجديدة</a></li>
+      <li aria-current="page">التجمع الخامس</li>
+    </ol>
+  </nav>
+
+  <!-- 2. Hero + trust strip -->
+  <header class="hero">
+    <div class="seo"><b>2 · H1 + trust strip</b> · H1 "سعر المتر في {location} – {month year}" · update date, sample size, link to methodology, named reviewer — all above the fold on mobile · hooks: dateModified, reviewedBy, Place</div>
+    <h1>سعر المتر في التجمع الخامس – ديسمبر 2026</h1>
+    <div class="trust">
+      <span class="badge"><span class="dot"></span>محدّث <time datetime="2026-12-01">1 ديسمبر 2026</time></span>
+      <span class="badge">من <data value="34809" class="num">34,809</data>&nbsp;إعلان نشط</span>
+      <a class="badge" href="#method">كيف نحسب السعر؟</a>
+      <a class="badge" href="#">مراجعة: {اسم المحلل} – فريق بيانات السوق</a>
+    </div>
+  </header>
+
+  <!-- 3. Adaptive answer box -->
+  <section class="answer" id="summary" aria-labelledby="h-summary">
+    <div class="seo"><b>3 · Answer box</b> · 73% of these searches name no property type ("سعر المتر في X"), 22% are land · so: type switcher (apartments · villas · land · commercial), default = the type with most local demand · lead sentence names the top 2 types · p25–median–p75 track + cheapest/highest callout ("ارخص سعر متر") · hooks: Dataset.variableMeasured · snippet / AI answer target</div>
+    <h2 id="h-summary" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ملخص سعر المتر في التجمع الخامس</h2>
+    <div class="types" role="tablist" aria-label="نوع العقار">
+      <button role="tab" aria-selected="true" data-t="apt" type="button">شقق<small class="num">21,340</small></button>
+      <button role="tab" aria-selected="false" data-t="villa" type="button">فلل<small class="num">2,910</small></button>
+      <button role="tab" aria-selected="false" data-t="land" type="button">أراضي<small class="num">160</small></button>
+      <button role="tab" aria-selected="false" data-t="com" type="button">تجاري وإداري<small class="num">1,690</small></button>
+    </div>
+    <p class="lead" id="lead"></p>
+    <div class="kpis">
+      <div class="kpi main"><div class="lbl" id="k1l"></div><div class="val"><span class="num" id="k1"></span> <small>ج.م/م²</small></div><div class="sub"><span class="chip-up">▲ <span class="num" id="k1c"></span></span> خلال 12 شهرًا</div></div>
+      <div class="kpi"><div class="lbl">النطاق الشائع (نصف الإعلانات)</div><div class="val"><span class="num" id="k2"></span></div><div class="sub">من الربع الأدنى إلى الربع الأعلى</div></div>
+      <div class="kpi"><div class="lbl" id="k3l"></div><div class="val"><span class="num" id="k3"></span> <small>ج.م/م²</small></div><div class="sub" id="k3s"></div></div>
+      <div class="kpi"><div class="lbl">عدد الإعلانات</div><div class="val"><span class="num" id="k4"></span></div><div class="sub">للبيع في التجمع الخامس</div></div>
+    </div>
+    <div class="range" aria-hidden="true">
+      <div class="track"><div class="iqr" id="iqr"></div><div class="med" id="med"></div><div class="medlbl num" id="medlbl"></div></div>
+      <div class="lbls"><span>أسعار اقتصادية</span><span>المتوسط</span><span>أسعار فاخرة</span></div>
+    </div>
+    <div class="extremes" id="extremes"></div>
+    <div class="cta-row">
+      <a class="btn primary" href="#" id="cta1"></a>
+      <a class="btn" href="#">للإيجار في التجمع الخامس</a>
+      <a class="btn" href="#estimate">احسب سعر وحدتك</a>
+    </div>
+  </section>
+
+  <!-- 4. TOC -->
+  <nav class="toc" aria-label="محتويات الصفحة"><ul>
+    <li><a href="#by-type">حسب النوع</a></li>
+    <li><a href="#trend">تطور الأسعار</a></li>
+    <li><a href="#inside">داخل التجمع الخامس</a></li>
+    <li><a href="#drivers">ما يغيّر السعر</a></li>
+    <li><a href="#estimate">احسب السعر</a></li>
+    <li><a href="#compare">مقارنة وعقارات</a></li>
+    <li><a href="#faq">أسئلة شائعة</a></li>
+  </ul></nav>
+
+  <div class="grid">
+  <article>
+
+    <!-- 5. By type -->
+    <section class="card" id="by-type" aria-labelledby="h-type">
+      <div class="seo"><b>5 · Table by property type</b> · th scope="col"/"row", unit in header, &lt;data value&gt; on numbers · rows ordered by local search demand, then listings (land rises to the top in Obour / Sheikh Zayed / Hadayek October) · 12-month % per type · hide a row below 30 listings · each row links DOWN to its SRP</div>
+      <h2 id="h-type">سعر المتر في التجمع الخامس حسب نوع العقار</h2>
+      <p class="intro">متوسط سعر المتر المطلوب في الإعلانات النشطة لكل نوع، والنطاق الذي يقع فيه نصف الإعلانات.</p>
+      <div class="tbl-wrap"><table>
+        <caption>بالجنيه المصري للمتر المربع (ج.م/م²) · ديسمبر 2026</caption>
+        <thead><tr><th scope="col">نوع العقار</th><th scope="col">متوسط سعر المتر (ج.م/م²)</th><th scope="col">النطاق الشائع</th><th scope="col">التغير 12 شهر</th><th scope="col" class="bar">مقارنة</th><th scope="col">الإعلانات</th></tr></thead>
+        <tbody>
+          <tr class="hl"><th scope="row"><a href="#">شقق</a></th><td><data class="num" value="64500">64,500</data></td><td class="num">48,000 – 82,000</td><td class="up num">+18%</td><td class="bar"><div class="barbg"><div class="barfg" style="width:40%"></div></div></td><td class="num">21,340</td></tr>
+          <tr><th scope="row"><a href="#">أراضي</a><span class="tag-land">22% من البحث</span></th><td><data class="num" value="45000">45,000</data></td><td class="num">32,000 – 60,000</td><td class="up num">+22%</td><td class="bar"><div class="barbg"><div class="barfg" style="width:28%"></div></div></td><td class="num">160</td></tr>
+          <tr><th scope="row"><a href="#">فلل مستقلة</a></th><td><data class="num" value="78000">78,000</data></td><td class="num">60,000 – 98,000</td><td class="up num">+15%</td><td class="bar"><div class="barbg"><div class="barfg" style="width:49%"></div></div></td><td class="num">2,910</td></tr>
+          <tr><th scope="row"><a href="#">توين هاوس</a></th><td><data class="num" value="72000">72,000</data></td><td class="num">58,000 – 90,000</td><td class="up num">+16%</td><td class="bar"><div class="barbg"><div class="barfg" style="width:45%"></div></div></td><td class="num">1,240</td></tr>
+          <tr><th scope="row"><a href="#">تاون هاوس</a></th><td><data class="num" value="70500">70,500</data></td><td class="num">56,000 – 86,000</td><td class="up num">+16%</td><td class="bar"><div class="barbg"><div class="barfg" style="width:44%"></div></div></td><td class="num">2,120</td></tr>
+          <tr><th scope="row"><a href="#">دوبلكس</a></th><td><data class="num" value="59000">59,000</data></td><td class="num">45,000 – 74,000</td><td class="up num">+13%</td><td class="bar"><div class="barbg"><div class="barfg" style="width:37%"></div></div></td><td class="num">1,410</td></tr>
+          <tr><th scope="row"><a href="#">مكاتب إدارية</a></th><td><data class="num" value="95000">95,000</data></td><td class="num">70,000 – 125,000</td><td class="up num">+14%</td><td class="bar"><div class="barbg"><div class="barfg" style="width:59%"></div></div></td><td class="num">1,050</td></tr>
+          <tr><th scope="row"><a href="#">محلات تجارية</a></th><td><data class="num" value="160000">160,000</data></td><td class="num">110,000 – 230,000</td><td class="up num">+12%</td><td class="bar"><div class="barbg"><div class="barfg" style="width:100%"></div></div></td><td class="num">640</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 6. Trend -->
+    <section class="card" id="trend" aria-labelledby="h-trend">
+      <div class="seo"><b>6 · Trend</b> · MoM / QoQ / YoY strip · SVG with Arabic months, sale/rent tabs redraw the series (production: render SVG server-side) · all 12 months in an HTML table · hook: Dataset.temporalCoverage · targets "هل الأسعار في ارتفاع", "اسعار 2026"</div>
+      <h2 id="h-trend">تطور سعر المتر في التجمع الخامس خلال 12 شهرًا</h2>
+      <div class="stats">
+        <div><div class="l">آخر شهر</div><div class="v num" id="sMoM"></div></div>
+        <div><div class="l">آخر 3 أشهر</div><div class="v num" id="sQoQ"></div></div>
+        <div><div class="l">آخر 12 شهرًا</div><div class="v num" id="sYoY"></div></div>
+      </div>
+      <div class="chart-tabs" role="tablist" aria-label="نوع السعر"><button role="tab" aria-selected="true" data-s="sale" type="button">سعر متر البيع</button><button role="tab" aria-selected="false" data-s="rent" type="button">إيجار المتر شهريًا</button></div>
+      <svg id="chart" viewBox="0 0 620 235" width="100%" role="img" aria-labelledby="chartTitle"><title id="chartTitle">متوسط سعر متر الشقق في التجمع الخامس شهريًا خلال 2026</title></svg>
+      <details class="data"><summary>عرض البيانات الشهرية (12 شهرًا)</summary>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th scope="col">الشهر</th><th scope="col">سعر متر البيع (ج.م/م²)</th><th scope="col">إيجار المتر شهريًا (ج.م/م²)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">يناير 2026</th><td class="num">54,600</td><td class="num">365</td></tr>
+            <tr><th scope="row">فبراير 2026</th><td class="num">55,200</td><td class="num">368</td></tr>
+            <tr><th scope="row">مارس 2026</th><td class="num">56,100</td><td class="num">372</td></tr>
+            <tr><th scope="row">أبريل 2026</th><td class="num">56,800</td><td class="num">377</td></tr>
+            <tr><th scope="row">مايو 2026</th><td class="num">57,500</td><td class="num">381</td></tr>
+            <tr><th scope="row">يونيو 2026</th><td class="num">58,300</td><td class="num">390</td></tr>
+            <tr><th scope="row">يوليو 2026</th><td class="num">59,000</td><td class="num">394</td></tr>
+            <tr><th scope="row">أغسطس 2026</th><td class="num">60,100</td><td class="num">399</td></tr>
+            <tr><th scope="row">سبتمبر 2026</th><td class="num">61,200</td><td class="num">404</td></tr>
+            <tr><th scope="row">أكتوبر 2026</th><td class="num">62,300</td><td class="num">409</td></tr>
+            <tr><th scope="row">نوفمبر 2026</th><td class="num">63,400</td><td class="num">415</td></tr>
+            <tr><th scope="row">ديسمبر 2026</th><td class="num">64,500</td><td class="num">420</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </section>
+
+    <!-- 7. Inside the location: 3 variants -->
+    <section class="card" id="inside" aria-labelledby="h-inside">
+      <div class="seo"><b>7 · Adaptive sub-location block</b> · switch with "Block 7 variant" above · CITY: tabs أحياء / كمبوندات, child rows link DOWN to their price pages · COMPOUND: developer card, phases, developer vs resale gap, rank in parent · GOV HOUSING / SUB-DISTRICT: phases or gates + rank vs parent · hooks: Place.containsPlace, Organization (developer)</div>
+      <h2 id="h-inside">سعر المتر داخل التجمع الخامس</h2>
+
+      <div class="variant on" data-v="city">
+        <p class="intro">يختلف سعر المتر كثيرًا بين الأحياء المفتوحة والكمبوندات.</p>
+        <div class="subtabs" role="tablist"><button role="tab" aria-selected="true" data-p="cmp" type="button">الكمبوندات</button><button role="tab" aria-selected="false" data-p="dst" type="button">الأحياء</button></div>
+        <div class="tbl-wrap" data-panel="cmp"><table>
+          <thead><tr><th scope="col">الكمبوند</th><th scope="col">المطور</th><th scope="col">سعر متر الشقق</th><th scope="col">التغير 12 شهر</th><th scope="col">الإعلانات</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="#">ميفيدا</a></th><td>إعمار مصر</td><td class="num">88,000</td><td class="up num">+21%</td><td class="num">1,508</td></tr>
+            <tr><th scope="row"><a href="#">ماونتن فيو هايد بارك</a></th><td>ماونتن فيو</td><td class="num">79,000</td><td class="up num">+19%</td><td class="num">3,557</td></tr>
+            <tr><th scope="row"><a href="#">تاج سيتي</a></th><td>مدينة مصر</td><td class="num">71,000</td><td class="up num">+17%</td><td class="num">1,623</td></tr>
+          </tbody></table></div>
+        <div class="tbl-wrap" data-panel="dst" hidden><table>
+          <thead><tr><th scope="col">الحي</th><th scope="col">سعر متر الشقق</th><th scope="col">سعر متر الأرض</th><th scope="col">الإعلانات</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="#">النرجس</a></th><td class="num">58,000</td><td class="num">47,000</td><td class="num">1,420</td></tr>
+            <tr><th scope="row"><a href="#">حي الأندلس</a></th><td class="num">55,000</td><td class="num">44,000</td><td class="num">742</td></tr>
+            <tr><th scope="row"><a href="#">اللوتس</a></th><td class="num">52,500</td><td class="num">41,000</td><td class="num">980</td></tr>
+            <tr><th scope="row"><a href="#">بيت الوطن</a></th><td class="num">49,000</td><td class="num">39,500</td><td class="num">818</td></tr>
+          </tbody></table></div>
+      </div>
+
+      <div class="variant" data-v="compound">
+        <p class="intro">مثال صفحة كمبوند (ميفيدا): يحل هذا الجزء محل جدول الأحياء.</p>
+        <div class="devcard"><div class="devlogo"></div><div><b>المطور: <a href="#">إعمار مصر</a></b><br><span style="font-size:13.5px;color:var(--ink-2)">ميفيدا · التجمع الخامس · بدأ التسليم 2014 · <span class="num">1,508</span> إعلان نشط</span></div></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th scope="col">المرحلة</th><th scope="col">الحالة</th><th scope="col">سعر متر الشقق</th><th scope="col">الإعلانات</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ميفيدا بارك فيوز</th><td>تم التسليم</td><td class="num">84,000</td><td class="num">410</td></tr>
+            <tr><th scope="row">ميفيدا جاردنز</th><td>تم التسليم</td><td class="num">86,500</td><td class="num">520</td></tr>
+            <tr><th scope="row">ميفيدا بارسيلز</th><td>استلام 2028</td><td class="num">95,000</td><td class="num">300</td></tr>
+          </tbody></table></div>
+        <div class="gap">
+          <div><div style="font-size:12.5px;color:var(--muted)">سعر المطور (تقسيط)</div><b class="num">96,000</b> ج.م/م²</div>
+          <div><div style="font-size:12.5px;color:var(--muted)">سعر الريسيل</div><b class="num">84,000</b> ج.م/م²</div>
+        </div>
+        <p class="intro" style="margin-top:10px">ميفيدا أعلى من متوسط التجمع الخامس بنسبة <span class="num">36%</span>، والثانية من حيث السعر بين كمبوندات التجمع.</p>
+      </div>
+
+      <div class="variant" data-v="gov">
+        <p class="intro">مثال صفحة إسكان حكومي أو حي فرعي (بيت الوطن): المراحل بدلًا من الكمبوندات.</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th scope="col">المرحلة / المجاورة</th><th scope="col">سعر متر الشقق</th><th scope="col">سعر متر الأرض</th><th scope="col">الإعلانات</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">بيت الوطن – المرحلة الأولى</th><td class="num">50,500</td><td class="num">41,000</td><td class="num">310</td></tr>
+            <tr><th scope="row">بيت الوطن – المرحلة الثانية</th><td class="num">48,000</td><td class="num">38,500</td><td class="num">260</td></tr>
+            <tr><th scope="row">بيت الوطن – التكميلي</th><td class="num">46,500</td><td class="num">36,000</td><td class="num">120</td></tr>
+          </tbody></table></div>
+        <p class="intro" style="margin-top:10px">بيت الوطن أقل من متوسط التجمع الخامس بنسبة <span class="num">24%</span>، وهو من أرخص المناطق للمتر داخل التجمع.</p>
+      </div>
+    </section>
+
+    <!-- 8. Drivers -->
+    <section class="card" id="drivers" aria-labelledby="h-drivers">
+      <div class="seo"><b>8 · Price drivers, 4 cards</b> · payment method is its own card (cash/resale vs developer installments — the biggest split in new cities) · finishing · delivery · unit size · each row links ACROSS to the matching /ltp/ page · targets "سعر المتر كاش", "استلام فوري", "متشطب"</div>
+      <h2 id="h-drivers">ما الذي يغيّر سعر المتر في التجمع الخامس؟</h2>
+      <p class="intro">نفس المساحة في نفس المنطقة قد يختلف سعرها كثيرًا حسب هذه العوامل.</p>
+      <div class="drivers">
+        <div class="driver pay"><h3>طريقة السداد</h3><ul>
+          <li><a href="#">كاش / ريسيل</a><span class="num">58,000</span></li>
+          <li><a href="#">تقسيط من المطور</a><span class="num">72,500</span></li></ul>
+          <div class="note">أسعار التقسيط أعلى لأنها تشمل تكلفة السداد على سنوات. الرقم الرئيسي في الصفحة يجمع الاثنين.</div></div>
+        <div class="driver"><h3>التشطيب</h3><ul>
+          <li><a href="#">تشطيب كامل</a><span class="num">71,000</span></li>
+          <li><a href="#">نصف تشطيب</a><span class="num">58,500</span></li>
+          <li><a href="#">بدون تشطيب</a><span class="num">51,000</span></li></ul></div>
+        <div class="driver"><h3>موعد الاستلام</h3><ul>
+          <li><a href="#">استلام فوري</a><span class="num">68,000</span></li>
+          <li><a href="#">استلام 2027–2028</a><span class="num">61,000</span></li>
+          <li><a href="#">استلام 2029 وما بعدها</a><span class="num">63,500</span></li></ul></div>
+        <div class="driver"><h3>المساحة</h3><ul>
+          <li><a href="#">أقل من 100 م²</a><span class="num">67,000</span></li>
+          <li><a href="#">100 – 150 م²</a><span class="num">64,000</span></li>
+          <li><a href="#">150 – 200 م²</a><span class="num">62,000</span></li>
+          <li><a href="#">أكثر من 200 م²</a><span class="num">60,500</span></li></ul></div>
+      </div>
+    </section>
+
+    <!-- 9. Estimator -->
+    <section class="card" id="estimate" aria-labelledby="h-est">
+      <div class="seo"><b>9 · Estimator</b> · client-side, &lt;output&gt;, no URL params · 3 outputs: price range, expected monthly rent, CTA to listings ±20 m² of the input (links to SRP/ltp size page) · targets "كم سعر شقة 150 متر في X"</div>
+      <h2 id="h-est">كم سعر وحدة في التجمع الخامس؟</h2>
+      <p class="intro">أدخل المساحة ونوع العقار لترى السعر والإيجار المتوقعين حسب الإعلانات الحالية.</p>
+      <form class="est" onsubmit="return false">
+        <div><label for="m2">المساحة (م²)</label><input id="m2" type="number" value="150" min="30" max="2000" inputmode="numeric"></div>
+        <div><label for="ptype">نوع العقار</label><select id="ptype">
+          <option value="apt">شقة</option><option value="villa">فيلا</option><option value="land">أرض</option><option value="com">مكتب إداري</option></select></div>
+        <button class="btn primary" type="submit" id="calc">احسب</button>
+      </form>
+      <div class="est-out">
+        <div><div class="l">السعر التقريبي</div><output class="v num" id="oPrice" for="m2 ptype"></output><div class="l num" id="oRange"></div></div>
+        <div><div class="l">الإيجار الشهري المتوقع</div><output class="v num" id="oRent" for="m2 ptype"></output></div>
+        <div><div class="l">عقارات بنفس المواصفات</div><a class="btn" style="margin-top:4px" href="#" id="oCta"></a></div>
+      </div>
+    </section>
+
+    <!-- 10. Rent & yield -->
+    <section class="card" id="rent" aria-labelledby="h-rent">
+      <div class="seo"><b>10 · Rent and yield</b> · rent per m² by type, gross yield (rent × 12 ÷ sale price), payback years, one investor takeaway sentence · links to rent SRPs</div>
+      <h2 id="h-rent">سعر متر الإيجار والعائد الإيجاري في التجمع الخامس</h2>
+      <p class="intro">الشقق المفروشة تحقق عائدًا أعلى بحوالي <span class="num">2.6</span> نقطة من غير المفروشة.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th scope="col">النوع</th><th scope="col">إيجار المتر شهريًا</th><th scope="col">العائد الإيجاري</th><th scope="col">سنوات الاسترداد</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#">شقق غير مفروشة</a></th><td class="num">420</td><td class="num">7.8%</td><td class="num">12.8</td></tr>
+          <tr><th scope="row"><a href="#">شقق مفروشة</a></th><td class="num">560</td><td class="num">10.4%</td><td class="num">9.6</td></tr>
+          <tr><th scope="row"><a href="#">فلل</a></th><td class="num">380</td><td class="num">5.8%</td><td class="num">17.2</td></tr>
+          <tr><th scope="row"><a href="#">مكاتب إدارية</a></th><td class="num">900</td><td class="num">11.4%</td><td class="num">8.8</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <!-- 11. Compare + listings -->
+    <section class="card" id="compare" aria-labelledby="h-cmp">
+      <div class="seo"><b>11 · Sibling comparison + listings</b> · current row highlighted, "difference from {location}" column, each sibling links SIDEWAYS to its price page · then 3–6 live listings within ±10% of the median with value badge, verified badge, beds/size icons → links to PDPs, SRP and /ltp/</div>
+      <h2 id="h-cmp">التجمع الخامس مقارنة بالمناطق القريبة</h2>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th scope="col">المنطقة</th><th scope="col">سعر متر الشقق</th><th scope="col">الفرق عن التجمع الخامس</th><th scope="col" class="bar">مقارنة</th><th scope="col">التغير 12 شهر</th></tr></thead>
+        <tbody>
+          <tr class="hl"><th scope="row">التجمع الخامس</th><td class="num">64,500</td><td>—</td><td class="bar"><div class="barbg"><div class="barfg" style="width:92%"></div></div></td><td class="up num">+18%</td></tr>
+          <tr><th scope="row"><a href="#">مدينتي</a></th><td class="num">61,000</td><td class="num">−5%</td><td class="bar"><div class="barbg"><div class="barfg" style="width:87%;background:#9aa4b2"></div></div></td><td class="up num">+16%</td></tr>
+          <tr><th scope="row"><a href="#">الشيخ زايد</a></th><td class="num">58,000</td><td class="num">−10%</td><td class="bar"><div class="barbg"><div class="barfg" style="width:83%;background:#9aa4b2"></div></div></td><td class="up num">+15%</td></tr>
+          <tr><th scope="row"><a href="#">العاصمة الإدارية الجديدة</a></th><td class="num">52,000</td><td class="num">−19%</td><td class="bar"><div class="barbg"><div class="barfg" style="width:74%;background:#9aa4b2"></div></div></td><td class="up num">+12%</td></tr>
+          <tr><th scope="row"><a href="#">الرحاب</a></th><td class="num">49,000</td><td class="num">−24%</td><td class="bar"><div class="barbg"><div class="barfg" style="width:70%;background:#9aa4b2"></div></div></td><td class="up num">+10%</td></tr>
+          <tr><th scope="row"><a href="#">مدينة الشروق</a></th><td class="num">38,000</td><td class="num">−41%</td><td class="bar"><div class="barbg"><div class="barfg" style="width:54%;background:#9aa4b2"></div></div></td><td class="up num">+9%</td></tr>
+        </tbody></table></div>
+
+      <h3 id="listings">شقق للبيع بسعر قريب من المتوسط</h3>
+      <div class="listings">
+        <article class="lcard"><div class="ph"><span class="val">−5% عن المتوسط</span><span class="ver">✓ موثّق</span></div><div class="bd"><div class="pr num">9,150,000 ج.م</div><div class="specs"><span>🛏 3</span><span class="num">145 م²</span><span>تشطيب كامل</span></div><div>النرجس</div><div class="pm"><span class="num">63,100</span> ج.م/م²</div></div></article>
+        <article class="lcard"><div class="ph"><span class="val mid">قريب من المتوسط</span><span class="ver">✓ موثّق</span></div><div class="bd"><div class="pr num">10,700,000 ج.م</div><div class="specs"><span>🛏 3</span><span class="num">165 م²</span><span>استلام 2027</span></div><div>تاج سيتي</div><div class="pm"><span class="num">64,800</span> ج.م/م²</div></div></article>
+        <article class="lcard"><div class="ph"><span class="val">−7% عن المتوسط</span><span class="ver">✓ موثّق</span></div><div class="bd"><div class="pr num">7,080,000 ج.م</div><div class="specs"><span>🛏 2</span><span class="num">118 م²</span><span>استلام فوري</span></div><div>اللوتس</div><div class="pm"><span class="num">60,000</span> ج.م/م²</div></div></article>
+      </div>
+      <div class="links-row">
+        <a class="pill" href="#">كل الشقق للبيع في التجمع الخامس</a>
+        <a class="pill" href="#">أراضي للبيع</a>
+        <a class="pill" href="#">شقق بالتقسيط</a>
+        <a class="pill" href="#">استلام فوري</a>
+        <a class="pill" href="#">شقق 150 متر</a>
+      </div>
+    </section>
+
+    <!-- 12. Entity context + FAQ -->
+    <section class="card" id="context" aria-labelledby="h-ctx">
+      <div class="seo"><b>12a · Entity context grid</b> · parent, main roads, landmarks, developers as chips + 2-sentence driver summary (less repeated prose across 140 pages) · links to /area-insights/ and blog pillar · hooks: Place.containedInPlace, Organization</div>
+      <h2 id="h-ctx">عن التجمع الخامس</h2>
+      <p>ترتفع أسعار المتر قرب شارع التسعين وداخل الكمبوندات الكبرى، وتنخفض في الأحياء المفتوحة مثل اللوتس وبيت الوطن. الطلب على الأراضي مرتفع في مناطق الحي الأول والأندلس.</p>
+      <div class="egrid">
+        <div><div class="l">تقع داخل</div><div class="chips"><a href="#">القاهرة الجديدة</a><a href="#">محافظة القاهرة</a></div></div>
+        <div><div class="l">الطرق الرئيسية</div><div class="chips"><span>شارع التسعين</span><span>الطريق الدائري</span><span>طريق السويس</span></div></div>
+        <div><div class="l">معالم قريبة</div><div class="chips"><span>الجامعة الأمريكية بالقاهرة</span><span>كايرو فستيفال سيتي</span><span>داون تاون مول</span></div></div>
+        <div><div class="l">أبرز المطورين</div><div class="chips"><a href="#">إعمار مصر</a><a href="#">ماونتن فيو</a><a href="#">سوديك</a><a href="#">مدينة مصر</a></div></div>
+      </div>
+      <div class="links-row"><a class="pill" href="#">دليل منطقة التجمع الخامس</a><a class="pill" href="#">أفضل كمبوندات التجمع الخامس</a><a class="pill" href="#">مشاريع جديدة في التجمع الخامس</a></div>
+    </section>
+
+    <section class="card faq" id="faq" aria-labelledby="h-faq">
+      <div class="seo"><b>12b · FAQ</b> · 5–7 questions picked from this location's own top queries (Semrush + Search Console), incl. land and "cheapest" where relevant · answers use live numbers · hook: FAQPage</div>
+      <h2 id="h-faq">أسئلة شائعة عن سعر المتر في التجمع الخامس</h2>
+      <details open><summary>كم سعر المتر في التجمع الخامس 2026؟</summary><p>متوسط سعر متر الشقق للبيع <span class="num">64,500</span> جنيه، والفلل <span class="num">78,000</span> جنيه، والأراضي <span class="num">45,000</span> جنيه للمتر (ديسمبر 2026).</p></details>
+      <details><summary>كم سعر متر الأرض في التجمع الخامس؟</summary><p>متوسط سعر متر الأراضي المعروضة <span class="num">45,000</span> جنيه، وأغلبها بين <span class="num">32,000</span> و<span class="num">60,000</span> جنيه حسب الحي.</p></details>
+      <details><summary>ما أرخص سعر متر في التجمع الخامس؟</summary><p>بيت الوطن هو الأقل حاليًا بمتوسط <span class="num">49,000</span> جنيه لمتر الشقق، يليه اللوتس.</p></details>
+      <details><summary>هل سعر المتر في التجمع الخامس في ارتفاع؟</summary><p>نعم، ارتفع متوسط سعر متر الشقق <span class="num">18%</span> خلال آخر 12 شهرًا.</p></details>
+      <details><summary>ما الفرق بين سعر المتر كاش والتقسيط؟</summary><p>متوسط الكاش والريسيل <span class="num">58,000</span> جنيه، والتقسيط من المطور <span class="num">72,500</span> جنيه للمتر.</p></details>
+      <details><summary>كم سعر متر الإيجار في التجمع الخامس؟</summary><p><span class="num">420</span> جنيه شهريًا للمتر في الشقق غير المفروشة.</p></details>
+    </section>
+
+  </article>
+
+  <aside aria-label="روابط ومعلومات إضافية">
+    <div class="sticky">
+      <div class="box conv">
+        <div class="seo"><b>Aside 1 · conversion</b> · live listing count + browse CTA + estimator link</div>
+        <h2>عقارات للبيع في التجمع الخامس</h2>
+        <div class="big num">34,809</div>
+        <div style="font-size:13px;color:var(--muted)">إعلان نشط اليوم</div>
+        <a class="btn primary" href="#">تصفح العقارات</a>
+        <a class="btn" href="#estimate">احسب سعر وحدتك</a>
+      </div>
+      <div class="box">
+        <div class="seo"><b>Aside 2 · price hubs</b> · UP to parent city and governorate + SIDEWAYS to top 5 sibling price pages with median pills</div>
+        <h2>أسعار المتر في مناطق أخرى</h2>
+        <ul class="hubs">
+          <li><a href="#">القاهرة الجديدة <span class="lvl">· المدينة</span></a><span class="np num">59,800</span></li>
+          <li><a href="#">القاهرة <span class="lvl">· المحافظة</span></a><span class="np num">41,200</span></li>
+          <li><a href="#">مدينتي</a><span class="np num">61,000</span></li>
+          <li><a href="#">الشيخ زايد</a><span class="np num">58,000</span></li>
+          <li><a href="#">العاصمة الإدارية</a><span class="np num">52,000</span></li>
+          <li><a href="#">الرحاب</a><span class="np num">49,000</span></li>
+        </ul>
+      </div>
+      <div class="box" id="method">
+        <div class="seo"><b>Aside 3 · methodology + E-E-A-T</b> · how the median is made, outlier rule, payment-method note, sample size, update cadence, real reviewer name/role, link to a PF data-methodology page · hooks: Dataset.creator, WebPage.reviewedBy</div>
+        <h2>كيف نحسب سعر المتر؟</h2>
+        <ul class="method">
+          <li>الوسيط لسعر المتر المطلوب في إعلانات البيع النشطة، وليس أسعار بيع مسجلة.</li>
+          <li>يشمل الكاش والتقسيط معًا، ونعرض الفرق بينهما في قسم «ما يغيّر السعر».</li>
+          <li>نستبعد المكرر وأعلى وأدنى 5% من الأسعار.</li>
+          <li>لا نعرض أي رقم مبني على أقل من 30 إعلانًا. التحديث أول كل شهر.</li>
+        </ul>
+        <a href="#" style="font-size:13.5px">منهجية بيانات بروبرتي فايندر</a>
+        <div class="expert"><div class="avatar"></div><div style="font-size:13px"><b>{اسم المحلل}</b><br><span style="color:var(--muted)">{المسمى} · فريق بيانات السوق</span></div></div>
+      </div>
+    </div>
+  </aside>
+  </div>
+</main>
+
+<footer><div class="wrap">Mockup v2 for design review · not a live page · numbers are illustrative · listing counts for Mivida, Hyde Park, Taj City, Andalus and Beit El Watan are from the 18 Nov 2026 crawl</div></footer>
+
+<script>
+(function(){
+  /* SEO layer + Block 7 variant */
+  var b=document.getElementById('seoToggle');
+  b.addEventListener('click',function(){var on=document.body.classList.toggle('annot');b.setAttribute('aria-pressed',on);b.textContent=on?'Hide SEO layer':'Show SEO layer';});
+  document.getElementById('tier').addEventListener('change',function(e){document.querySelectorAll('.variant').forEach(function(v){v.classList.toggle('on',v.dataset.v===e.target.value)});});
+  document.querySelectorAll('.subtabs button').forEach(function(t){t.addEventListener('click',function(){
+    document.querySelectorAll('.subtabs button').forEach(function(x){x.setAttribute('aria-selected',x===t)});
+    document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==t.dataset.p});});});
+
+  var f=function(n){return Math.round(n).toLocaleString('en-US')};
+
+  /* 3. answer box by type */
+  var T={
+    apt:{name:'الشقق',lbl:'متوسط سعر متر الشقق',p25:48000,med:64500,p75:82000,yoy:'18%',n:'21,340',cta:'شقق للبيع في التجمع الخامس',
+         k3l:'متوسط سعر متر الأرض',k3:'45,000',k3s:'الأراضي = 22% من البحث عن سعر المتر'},
+    villa:{name:'الفلل',lbl:'متوسط سعر متر الفلل',p25:60000,med:78000,p75:98000,yoy:'15%',n:'2,910',cta:'فلل للبيع في التجمع الخامس',
+         k3l:'متوسط سعر متر الشقق',k3:'64,500',k3s:'للمقارنة'},
+    land:{name:'الأراضي',lbl:'متوسط سعر متر الأرض',p25:32000,med:45000,p75:60000,yoy:'22%',n:'160',cta:'أراضي للبيع في التجمع الخامس',
+         k3l:'متوسط سعر متر الشقق',k3:'64,500',k3s:'للمقارنة'},
+    com:{name:'المكاتب الإدارية',lbl:'متوسط سعر متر المكاتب',p25:70000,med:95000,p75:125000,yoy:'14%',n:'1,690',cta:'عقارات تجارية للبيع في التجمع الخامس',
+         k3l:'متوسط سعر متر المحلات',k3:'160,000',k3s:'640 إعلان'}
+  };
+  var EXT={apt:'أقل سعر متر: <a href="#">بيت الوطن</a> <span class="num">49,000</span> · الأعلى: <a href="#">ميفيدا</a> <span class="num">88,000</span>',
+           villa:'أقل سعر متر: <a href="#">بيت الوطن</a> <span class="num">58,000</span> · الأعلى: <a href="#">ميفيدا</a> <span class="num">112,000</span>',
+           land:'أقل سعر متر: <a href="#">بيت الوطن</a> <span class="num">36,000</span> · الأعلى: <a href="#">الحي الأول</a> <span class="num">62,000</span>',
+           com:'أقل سعر متر: <a href="#">اللوتس</a> <span class="num">68,000</span> · الأعلى: <a href="#">شارع التسعين</a> <span class="num">140,000</span>'};
+  function setType(k){
+    var d=T[k];
+    document.querySelectorAll('.types button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.t===k)});
+    document.getElementById('lead').innerHTML='متوسط سعر متر '+d.name+' للبيع في التجمع الخامس <strong><span class="num">'+f(d.med)+'</span> جنيه</strong> في ديسمبر 2026، وأغلب الأسعار بين <span class="num">'+f(d.p25)+'</span> و<span class="num">'+f(d.p75)+'</span> جنيه للمتر'+(k==='apt'?'، بينما متوسط سعر متر الأرض <span class="num">45,000</span> جنيه':'')+'. ارتفع السعر <span class="num">'+d.yoy+'</span> خلال آخر 12 شهرًا.';
+    document.getElementById('k1l').textContent=d.lbl;
+    document.getElementById('k1').textContent=f(d.med);
+    document.getElementById('k1c').textContent=d.yoy;
+    document.getElementById('k2').textContent=Math.round(d.p25/1000)+'k – '+Math.round(d.p75/1000)+'k';
+    document.getElementById('k3l').textContent=d.k3l; document.getElementById('k3').textContent=d.k3; document.getElementById('k3s').textContent=d.k3s;
+    document.getElementById('k4').textContent=d.n;
+    document.getElementById('cta1').textContent=d.cta;
+    var max=d.p75*1.3, pos=function(v){return (v/max*100)};
+    var iqr=document.getElementById('iqr'); iqr.style.right=pos(d.p25)+'%'; iqr.style.width=(pos(d.p75)-pos(d.p25))+'%';
+    document.getElementById('med').style.right=pos(d.med)+'%';
+    var ml=document.getElementById('medlbl'); ml.style.right=pos(d.med)+'%'; ml.textContent=f(d.med);
+    document.getElementById('extremes').innerHTML='<span>'+EXT[k]+'</span>';
+  }
+  document.querySelectorAll('.types button').forEach(function(x){x.addEventListener('click',function(){setType(x.dataset.t)})});
+  setType('apt');
+
+  /* 6. trend chart */
+  var M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var S={sale:[54600,55200,56100,56800,57500,58300,59000,60100,61200,62300,63400,64500],rent:[365,368,372,377,381,390,394,399,404,409,415,420]};
+  var pct=function(a,b){return '+'+((a/b-1)*100).toFixed(1)+'%'};
+  function draw(key){
+    var v=S[key],min=Math.min.apply(0,v),max=Math.max.apply(0,v),pad=(max-min)*0.15;min-=pad;max+=pad;
+    var X=function(i){return 580-i*48}, Y=function(n){return 190-(n-min)/(max-min)*165}; /* RTL: Jan on the right */
+    var pts=v.map(function(n,i){return X(i)+','+Y(n).toFixed(1)}).join(' ');
+    var g='';for(var k=0;k<4;k++){var val=min+(max-min)*(k+0.5)/4;g+='<line x1="40" x2="600" y1="'+Y(val).toFixed(1)+'" y2="'+Y(val).toFixed(1)+'" stroke="#e4e7ec"/><text x="34" y="'+(Y(val)+4).toFixed(1)+'" font-size="11" fill="#7a8494" text-anchor="end">'+(key==='sale'?Math.round(val/1000)+'k':Math.round(val))+'</text>';}
+    var lab='';[0,2,4,6,8,11].forEach(function(i){lab+='<text x="'+X(i)+'" y="222" font-size="11" fill="#7a8494" text-anchor="middle">'+M[i]+'</text>'});
+    var last=v[11];
+    document.getElementById('chart').innerHTML='<title id="chartTitle">'+(key==='sale'?'متوسط سعر متر الشقق':'متوسط إيجار المتر الشهري')+' في التجمع الخامس خلال 2026</title>'+g+
+      '<polygon points="'+X(0)+',190 '+pts+' '+X(11)+',190" fill="#e8453c" opacity=".08"/>'+
+      '<polyline fill="none" stroke="#e8453c" stroke-width="3" stroke-linejoin="round" points="'+pts+'"/>'+
+      '<circle cx="'+X(11)+'" cy="'+Y(last).toFixed(1)+'" r="5" fill="#e8453c"/><text x="'+(X(11)+6)+'" y="'+(Y(last)-10).toFixed(1)+'" font-size="12" font-weight="700" fill="#b8302a" text-anchor="start" direction="ltr">'+f(last)+'</text>'+lab;
+    document.getElementById('sMoM').textContent=pct(v[11],v[10]);
+    document.getElementById('sQoQ').textContent=pct(v[11],v[8]);
+    document.getElementById('sYoY').textContent=key==='sale'?'+18%':'+15%';
+  }
+  document.querySelectorAll('.chart-tabs button').forEach(function(t){t.addEventListener('click',function(){
+    document.querySelectorAll('.chart-tabs button').forEach(function(x){x.setAttribute('aria-selected',x===t)});draw(t.dataset.s);});});
+  draw('sale');
+
+  /* 9. estimator */
+  var E={apt:{p:[48000,64500,82000],r:420,n:'شقق'},villa:{p:[60000,78000,98000],r:380,n:'فلل'},land:{p:[32000,45000,60000],r:0,n:'أراضي'},com:{p:[70000,95000,125000],r:900,n:'مكاتب'}};
+  var r10=function(n){return f(Math.round(n/10000)*10000)};
+  function calc(){
+    var m=parseFloat(document.getElementById('m2').value)||0,k=document.getElementById('ptype').value,e=E[k];
+    if(m<20){document.getElementById('oPrice').textContent='—';return;}
+    document.getElementById('oPrice').textContent=r10(m*e.p[1])+' ج.م';
+    document.getElementById('oRange').textContent=r10(m*e.p[0])+' – '+r10(m*e.p[2]);
+    document.getElementById('oRent').textContent=e.r?f(Math.round(m*e.r/500)*500)+' ج.م':'غير متاح للأراضي';
+    var lo=Math.max(20,Math.round(m-20)),hi=Math.round(m+20);
+    document.getElementById('oCta').textContent='عرض '+e.n+' '+lo+'–'+hi+' م²';
+  }
+  document.getElementById('calc').addEventListener('click',calc);calc();
+
+  /* 4. TOC active state */
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+en.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+    links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>
