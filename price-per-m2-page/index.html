@@ -212,7 +212,7 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
       "@id": "https://www.propertyfinder.eg/#organization",
       "name": "بروبرتي فايندر",
       "url": "https://www.propertyfinder.eg",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/8/81/Logo_Property_Finder.png",
+      "logo": "https://static-assets.propertyfinder.com/images/logo-en.jpg",
       "sameAs": [
         "https://www.wikidata.org/wiki/Q7250237"
       ]
@@ -248,15 +248,10 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
       "breadcrumb": {
         "@id": "https://www.propertyfinder.eg/ar/اسعار-العقارات/القاهرة/مدينة-القاهرة-الجديدة-التجمع-الخامس#breadcrumb"
       },
-      "datePublished": "2027-01-01",
-      "dateModified": "2027-01-01",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
       "reviewedBy": {
-        "@type": "Person",
-        "name": "{analyst name}",
-        "jobTitle": "محلل بيانات السوق",
-        "worksFor": {
-          "@id": "https://www.propertyfinder.eg/#organization"
-        }
+        "@id": "https://www.propertyfinder.eg/#market-data-team"
       },
       "hasPart": {
         "@id": "https://www.propertyfinder.eg/ar/اسعار-العقارات/القاهرة/مدينة-القاهرة-الجديدة-التجمع-الخامس#faq"
@@ -293,10 +288,19 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
       ]
     },
     {
+      "@type": "Organization",
+      "@id": "https://www.propertyfinder.eg/#market-data-team",
+      "name": "فريق بيانات السوق – بروبرتي فايندر مصر",
+      "parentOrganization": {
+        "@id": "https://www.propertyfinder.eg/#organization"
+      }
+    },
+    {
       "@type": "Place",
       "@id": "https://www.propertyfinder.eg/#place-2731",
       "name": "التجمع الخامس",
       "alternateName": "The 5th Settlement",
+      "url": "https://www.propertyfinder.eg/ar/اسعار-العقارات/القاهرة/مدينة-القاهرة-الجديدة-التجمع-الخامس",
       "geo": {
         "@type": "GeoCoordinates",
         "latitude": 30.040747,
@@ -307,7 +311,11 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
       },
       "containsPlace": [
         {
-          "@id": "https://www.propertyfinder.eg/#place-40497"
+          "@type": "Place",
+          "@id": "https://www.propertyfinder.eg/#place-40497",
+          "name": "بيت الوطن",
+          "alternateName": "Bait Al Watan",
+          "url": "https://www.propertyfinder.eg/ar/اسعار-العقارات/القاهرة/مدينة-القاهرة-الجديدة-التجمع-الخامس-بيت-الوطن"
         },
         {
           "@type": "Place",
@@ -329,6 +337,7 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
       "@id": "https://www.propertyfinder.eg/#place-2255",
       "name": "مدينة القاهرة الجديدة",
       "alternateName": "New Cairo City",
+      "url": "https://www.propertyfinder.eg/ar/اسعار-العقارات/القاهرة/مدينة-القاهرة-الجديدة",
       "containedInPlace": {
         "@id": "https://www.propertyfinder.eg/#place-2254"
       },
@@ -341,6 +350,7 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
       "@id": "https://www.propertyfinder.eg/#place-2254",
       "name": "القاهرة",
       "alternateName": "Cairo",
+      "url": "https://www.propertyfinder.eg/ar/اسعار-العقارات/القاهرة",
       "containedInPlace": {
         "@id": "https://www.propertyfinder.eg/#country-eg"
       }
@@ -375,7 +385,7 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
         "@id": "https://www.propertyfinder.eg/#place-2731"
       },
       "temporalCoverage": "2026-01/2026-12",
-      "dateModified": "2027-01-01",
+      "dateModified": "2026-12-01",
       "measurementTechnique": "الوسيط لسعر المتر المطلوب في الإعلانات النشطة بعد حذف المكرر وأعلى وأدنى 5% من الأسعار؛ لا يُنشر رقم مبني على أقل من 30 إعلانًا.",
       "variableMeasured": [
         {
@@ -486,7 +496,7 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
       <span class="badge"><span class="dot"></span>محدّث <time datetime="2026-12-01">1 ديسمبر 2026</time></span>
       <span class="badge">من <data value="34809" class="num">34,809</data>&nbsp;إعلان نشط</span>
       <a class="badge" href="#method">كيف نحسب السعر؟</a>
-      <a class="badge" href="#">مراجعة: {اسم المحلل} – فريق بيانات السوق</a>
+      <a class="badge" href="#">مراجعة: فريق بيانات السوق</a>
     </div>
   </header>
 
@@ -789,14 +799,14 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
           <li>لا نعرض أي رقم مبني على أقل من 30 إعلانًا. التحديث أول كل شهر.</li>
         </ul>
         <a href="#" style="font-size:13.5px">منهجية بيانات بروبرتي فايندر</a>
-        <div class="expert"><div class="avatar"></div><div style="font-size:13px"><b>{اسم المحلل}</b><br><span style="color:var(--muted)">{المسمى} · فريق بيانات السوق</span></div></div>
+        <div class="expert"><div class="avatar"></div><div style="font-size:13px"><b>فريق بيانات السوق</b><br><span style="color:var(--muted)">بروبرتي فايندر مصر</span></div></div>
       </div>
     </div>
   </aside>
   </div>
 </main>
 
-<section class="wrap seo" style="margin-bottom:24px"><b>Phase 3 · JSON-LD @graph for this page</b> · Organization, WebSite, WebPage (about → Place, mainEntity → Dataset), BreadcrumbList, Place (geo, containedInPlace, containsPlace, sameAs Wikidata), parent Place, governorate, Country, Dataset (variableMeasured per type, temporalCoverage, measurementTechnique, CSV distribution), FAQPage · validated with validator.schema.org: 0 errors, 0 warnings<pre style="white-space:pre-wrap;max-height:420px;overflow:auto;background:#fff;border-radius:6px;padding:8px;color:#1d2433">{
+<section class="wrap seo" style="margin-bottom:24px"><b>Phase 3 · JSON-LD @graph for this page</b> · Organization, WebSite, WebPage (about → Place, mainEntity → Dataset), BreadcrumbList, Place (geo, containedInPlace, containsPlace, sameAs Wikidata), parent Place, governorate, Country, Dataset (variableMeasured per type, temporalCoverage, measurementTechnique, CSV distribution), FAQPage · reviewedBy = Market Data Team (Organization), PF CDN logo, one snapshot date; validated with validator.schema.org<pre style="white-space:pre-wrap;max-height:420px;overflow:auto;background:#fff;border-radius:6px;padding:8px;color:#1d2433">{
   &quot;@context&quot;: &quot;https://schema.org&quot;,
   &quot;@graph&quot;: [
     {
@@ -804,7 +814,7 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
       &quot;@id&quot;: &quot;https://www.propertyfinder.eg/#organization&quot;,
       &quot;name&quot;: &quot;بروبرتي فايندر&quot;,
       &quot;url&quot;: &quot;https://www.propertyfinder.eg&quot;,
-      &quot;logo&quot;: &quot;https://upload.wikimedia.org/wikipedia/commons/8/81/Logo_Property_Finder.png&quot;,
+      &quot;logo&quot;: &quot;https://static-assets.propertyfinder.com/images/logo-en.jpg&quot;,
       &quot;sameAs&quot;: [
         &quot;https://www.wikidata.org/wiki/Q7250237&quot;
       ]
@@ -840,15 +850,10 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
       &quot;breadcrumb&quot;: {
         &quot;@id&quot;: &quot;https://www.propertyfinder.eg/ar/اسعار-العقارات/القاهرة/مدينة-القاهرة-الجديدة-التجمع-الخامس#breadcrumb&quot;
       },
-      &quot;datePublished&quot;: &quot;2027-01-01&quot;,
-      &quot;dateModified&quot;: &quot;2027-01-01&quot;,
+      &quot;datePublished&quot;: &quot;2026-12-01&quot;,
+      &quot;dateModified&quot;: &quot;2026-12-01&quot;,
       &quot;reviewedBy&quot;: {
-        &quot;@type&quot;: &quot;Person&quot;,
-        &quot;name&quot;: &quot;{analyst name}&quot;,
-        &quot;jobTitle&quot;: &quot;محلل بيانات السوق&quot;,
-        &quot;worksFor&quot;: {
-          &quot;@id&quot;: &quot;https://www.propertyfinder.eg/#organization&quot;
-        }
+        &quot;@id&quot;: &quot;https://www.propertyfinder.eg/#market-data-team&quot;
       },
       &quot;hasPart&quot;: {
         &quot;@id&quot;: &quot;https://www.propertyfinder.eg/ar/اسعار-العقارات/القاهرة/مدينة-القاهرة-الجديدة-التجمع-الخامس#faq&quot;
@@ -885,10 +890,19 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
       ]
     },
     {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://www.propertyfinder.eg/#market-data-team&quot;,
+      &quot;name&quot;: &quot;فريق بيانات السوق – بروبرتي فايندر مصر&quot;,
+      &quot;parentOrganization&quot;: {
+        &quot;@id&quot;: &quot;https://www.propertyfinder.eg/#organization&quot;
+      }
+    },
+    {
       &quot;@type&quot;: &quot;Place&quot;,
       &quot;@id&quot;: &quot;https://www.propertyfinder.eg/#place-2731&quot;,
       &quot;name&quot;: &quot;التجمع الخامس&quot;,
       &quot;alternateName&quot;: &quot;The 5th Settlement&quot;,
+      &quot;url&quot;: &quot;https://www.propertyfinder.eg/ar/اسعار-العقارات/القاهرة/مدينة-القاهرة-الجديدة-التجمع-الخامس&quot;,
       &quot;geo&quot;: {
         &quot;@type&quot;: &quot;GeoCoordinates&quot;,
         &quot;latitude&quot;: 30.040747,
@@ -899,7 +913,11 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
       },
       &quot;containsPlace&quot;: [
         {
-          &quot;@id&quot;: &quot;https://www.propertyfinder.eg/#place-40497&quot;
+          &quot;@type&quot;: &quot;Place&quot;,
+          &quot;@id&quot;: &quot;https://www.propertyfinder.eg/#place-40497&quot;,
+          &quot;name&quot;: &quot;بيت الوطن&quot;,
+          &quot;alternateName&quot;: &quot;Bait Al Watan&quot;,
+          &quot;url&quot;: &quot;https://www.propertyfinder.eg/ar/اسعار-العقارات/القاهرة/مدينة-القاهرة-الجديدة-التجمع-الخامس-بيت-الوطن&quot;
         },
         {
           &quot;@type&quot;: &quot;Place&quot;,
@@ -921,6 +939,7 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
       &quot;@id&quot;: &quot;https://www.propertyfinder.eg/#place-2255&quot;,
       &quot;name&quot;: &quot;مدينة القاهرة الجديدة&quot;,
       &quot;alternateName&quot;: &quot;New Cairo City&quot;,
+      &quot;url&quot;: &quot;https://www.propertyfinder.eg/ar/اسعار-العقارات/القاهرة/مدينة-القاهرة-الجديدة&quot;,
       &quot;containedInPlace&quot;: {
         &quot;@id&quot;: &quot;https://www.propertyfinder.eg/#place-2254&quot;
       },
@@ -933,6 +952,7 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
       &quot;@id&quot;: &quot;https://www.propertyfinder.eg/#place-2254&quot;,
       &quot;name&quot;: &quot;القاهرة&quot;,
       &quot;alternateName&quot;: &quot;Cairo&quot;,
+      &quot;url&quot;: &quot;https://www.propertyfinder.eg/ar/اسعار-العقارات/القاهرة&quot;,
       &quot;containedInPlace&quot;: {
         &quot;@id&quot;: &quot;https://www.propertyfinder.eg/#country-eg&quot;
       }
@@ -967,7 +987,7 @@ body.annot section.card, body.annot aside .box, body.annot .answer{outline:2px d
         &quot;@id&quot;: &quot;https://www.propertyfinder.eg/#place-2731&quot;
       },
       &quot;temporalCoverage&quot;: &quot;2026-01/2026-12&quot;,
-      &quot;dateModified&quot;: &quot;2027-01-01&quot;,
+      &quot;dateModified&quot;: &quot;2026-12-01&quot;,
       &quot;measurementTechnique&quot;: &quot;الوسيط لسعر المتر المطلوب في الإعلانات النشطة بعد حذف المكرر وأعلى وأدنى 5% من الأسعار؛ لا يُنشر رقم مبني على أقل من 30 إعلانًا.&quot;,
       &quot;variableMeasured&quot;: [
         {
